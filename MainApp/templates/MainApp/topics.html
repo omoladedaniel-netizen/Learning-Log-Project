@@ -1,0 +1,26 @@
+{% extends "MainApp/base.html" %}
+
+{% block content %}
+
+<p>Topics</p>
+
+<!-- In standard HTML, a bulleted list is called an unordered list 
+and is indicated by the tags <ul></ul>. -->
+<ul>
+    <!-- for loop to loop through each topic
+         NOTE: not like python, needs a endfor -->
+    {% for topic in topics %}
+
+        <!-- To print a variable in a template, wrap the 
+            variable name in double braces -->
+        <li>
+            <a href="{% url 'MainApp:topic' topic.id %}">{{ topic }}</a>
+        </li>  <!-- li - list item -->
+    {% empty %}  <!-- if the list is empty then display message -->
+        <li>No topics have been added yet.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'MainApp:new_topic' %}">Add a new topic</a>
+
+{% endblock content %}
