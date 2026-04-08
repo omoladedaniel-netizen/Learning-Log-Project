@@ -1,6 +1,5 @@
+.vscode/
+django_Venv/
 __pycache__/
 *.pyc
 db.sqlite3
-django_Venv/
-.vscode/
-
